@@ -27,8 +27,8 @@ ApplicationWindow {
     Rectangle {
         anchors.fill: parent
         radius: 24
-        color: "#17191e"
-        border.color: "#30323a"
+        color: Qt.rgba(0.035, 0.04, 0.05, 0.9)
+        border.color: Qt.rgba(1, 1, 1, 0.12)
         border.width: 1
 
         ColumnLayout {

@@ -28,12 +28,14 @@ public:
 signals:
     void changed();
     void finished();
+    void notificationFailed(const QString &message);
 
 private slots:
     void tick();
 
 private:
     void setSession(const QString &name, int minutes);
+    void notifyFocusBreak();
     QTimer m_timer;
     int m_duration = 25 * 60;
     int m_remaining = 25 * 60;

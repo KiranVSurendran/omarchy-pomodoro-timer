@@ -139,8 +139,24 @@ ApplicationWindow {
         anchors.centerIn: Overlay.overlay
         padding: 16
         background: Rectangle { color: "#25272d"; radius: Math.min(8, theme.radius); border.color: "#3c3f47" }
-        contentItem: Label { text: qsTr("Round complete. Take a breath."); color: "#f2f2f4"; font.pixelSize: 14 }
+        contentItem: Label { text: qsTr("Round complete. Time for water and a screen break."); color: "#f2f2f4"; font.pixelSize: 14 }
         onOpened: closeTimer.start()
         Timer { id: closeTimer; interval: 2800; onTriggered: finishToast.close() }
+    }
+    Popup {
+        id: notificationErrorToast
+        anchors.centerIn: Overlay.overlay
+        padding: 16
+        background: Rectangle { color: "#25272d"; radius: Math.min(8, theme.radius); border.color: "#3c3f47" }
+        contentItem: Label { id: notificationErrorText; color: "#f2f2f4"; font.pixelSize: 13; wrapMode: Text.Wrap; width: 270 }
+        onOpened: errorCloseTimer.start()
+        Timer { id: errorCloseTimer; interval: 5000; onTriggered: notificationErrorToast.close() }
+    }
+    Connections {
+        target: backend
+        function onNotificationFailed(message) {
+            notificationErrorText.text = message
+            notificationErrorToast.open()
+        }
     }
 }

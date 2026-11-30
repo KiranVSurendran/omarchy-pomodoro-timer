@@ -114,7 +114,7 @@ ApplicationWindow {
             Button {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 46
-                text: backend.running ? qsTr("PAUSE") : (backend.remaining === backend.duration ? qsTr("START %1").arg(backend.session.toUpper()) : qsTr("RESUME"))
+                text: backend.running ? qsTr("PAUSE") : (backend.remaining === backend.duration ? qsTr("START %1").arg(backend.session.toUpperCase()) : qsTr("RESUME"))
                 font.pixelSize: 11; font.bold: true; font.letterSpacing: 1.3
                 onClicked: backend.toggle()
                 Material.background: theme.accent

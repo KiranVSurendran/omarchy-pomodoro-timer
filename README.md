@@ -1,6 +1,6 @@
 # Pomo
 
-A calm Pomodoro timer for Omarchy. Pick a focus or break session, start a round, and keep an eye on your completed rounds. The interface follows Omarchy's accent color and Hyprland corner rounding.
+A compact, always-on-top Pomodoro overlay for Omarchy. Launch Pomo from the app launcher to float the timer above your desktop. Drag the strip below the title to move it, choose a focus or break session, and keep an eye on completed rounds. The interface follows Omarchy's accent color and Hyprland corner rounding.
 
 ## Build and run
 
@@ -19,6 +19,7 @@ The project uses qmake6, make, a C++17 compiler, Qt 6 Quick and Qt Quick Control
 | --- | --- |
 | Space | Start or pause the timer |
 | R | Reset the current session |
+| Escape | Hide the overlay |
 | Q | Quit |
 
 ## Project layout

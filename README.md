@@ -22,7 +22,7 @@ The project uses qmake6, make, a C++17 compiler, Qt 6 Quick and Qt Quick Control
 | Escape | Hide the overlay |
 | Q | Quit |
 
-Click the Pomo tray icon to show or hide the overlay. The icon remains available while the app is running. At the end of each focus round, Pomo sends a desktop reminder to have water and take a short screen break; if desktop notifications are unavailable, it reports that in the overlay.
+Click the Pomo tray icon to show or hide the overlay. The icon remains available while the app is running. Focus rounds automatically queue a short break, with a long break after every four rounds; breaks never start until you press Space or click the button. Pomo saves today's round count. At the end of each focus round, it sends a desktop reminder to have water and take a short screen break; if desktop notifications are unavailable, it reports that in the overlay.
 
 ## Project layout
 

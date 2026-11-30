@@ -1,6 +1,8 @@
 #pragma once
 
 #include <QObject>
+#include <QDate>
+#include <QElapsedTimer>
 #include <QTimer>
 
 class Backend : public QObject {
@@ -27,7 +29,7 @@ public:
 
 signals:
     void changed();
-    void finished();
+    void finished(const QString &completedSession);
     void notificationFailed(const QString &message);
 
 private slots:
@@ -36,9 +38,15 @@ private slots:
 private:
     void setSession(const QString &name, int minutes);
     void notifyFocusBreak();
+    void notifyBreakComplete();
+    void finishSession();
+    void refreshDailyCount();
     QTimer m_timer;
+    QElapsedTimer m_elapsed;
+    QDate m_countDate;
     int m_duration = 25 * 60;
     int m_remaining = 25 * 60;
+    int m_startedRemaining = 25 * 60;
     int m_completed = 0;
     bool m_running = false;
     QString m_session = "Focus";

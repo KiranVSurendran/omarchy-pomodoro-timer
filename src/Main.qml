@@ -114,7 +114,7 @@ ApplicationWindow {
             Button {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 46
-                text: backend.running ? qsTr("PAUSE") : (backend.remaining === backend.duration ? qsTr("START FOCUS") : qsTr("RESUME"))
+                text: backend.running ? qsTr("PAUSE") : (backend.remaining === backend.duration ? qsTr("START %1").arg(backend.session.toUpper()) : qsTr("RESUME"))
                 font.pixelSize: 11; font.bold: true; font.letterSpacing: 1.3
                 onClicked: backend.toggle()
                 Material.background: theme.accent
@@ -132,14 +132,19 @@ ApplicationWindow {
     }
     Connections {
         target: backend
-        function onFinished() { finishToast.open() }
+        function onFinished(completedSession) {
+            finishToastText.text = completedSession === "Focus"
+                ? qsTr("Focus round complete. Time for water and a screen break.")
+                : qsTr("Break complete. Your next focus session is ready.")
+            finishToast.open()
+        }
     }
     Popup {
         id: finishToast
         anchors.centerIn: Overlay.overlay
         padding: 16
         background: Rectangle { color: "#25272d"; radius: Math.min(8, theme.radius); border.color: "#3c3f47" }
-        contentItem: Label { text: qsTr("Round complete. Time for water and a screen break."); color: "#f2f2f4"; font.pixelSize: 14 }
+        contentItem: Label { id: finishToastText; color: "#f2f2f4"; font.pixelSize: 14 }
         onOpened: closeTimer.start()
         Timer { id: closeTimer; interval: 2800; onTriggered: finishToast.close() }
     }
